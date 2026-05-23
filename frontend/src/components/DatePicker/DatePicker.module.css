@@ -1,0 +1,213 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  min-height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.trigger:hover {
+  border-color: var(--primary);
+  background-color: var(--bg-darker);
+}
+
+.trigger:focus-within {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Force override global filter-group input styles */
+.input {
+  border: none !important;
+  background-color: transparent !important;
+  color: var(--text-main) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  outline: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.trigger:hover .icon {
+  color: var(--primary);
+}
+
+.icon-primary {
+  color: var(--primary);
+}
+
+/* Popover - Flat Design */
+.popover {
+  position: fixed;
+  width: 260px;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  z-index: 1000;
+  margin-top: 4px;
+}
+
+.monthHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.labelGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.monthButton, .yearButton {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+.monthButton:hover, .yearButton:hover {
+  color: var(--primary);
+  background-color: var(--primary-light);
+}
+
+.navButton {
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text-main);
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.navButton:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background-color: var(--primary-light);
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 0.375rem;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.day {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day:hover {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.dayMuted {
+  color: var(--text-muted);
+  opacity: 0.3;
+}
+
+.dayToday {
+  color: var(--primary);
+  font-weight: 800;
+  border: 1px solid var(--primary-light);
+}
+
+.daySelected {
+  background-color: var(--primary) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+/* Month/Year Grids */
+.monthGrid, .yearGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.monthCell, .yearCell {
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0.625rem 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+.monthCell:hover, .yearCell:hover {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border-color: var(--border);
+}
+
+.monthCellSelected, .yearCellSelected {
+  background-color: var(--primary);
+  color: #ffffff;
+}

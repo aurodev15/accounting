@@ -1,0 +1,52 @@
+.input {
+  width: 100%;
+  height: 36px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  outline: none;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  background-color: var(--white);
+  color: var(--text-main);
+  box-sizing: border-box;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.inputWithSuffix {
+  padding-right: 2.5rem !important;
+}
+
+.suffixWrapper {
+  position: absolute;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input:focus {
+  border-color: var(--primary);
+}
+
+.input:disabled {
+  background-color: var(--bg-darker);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.inputError {
+  border-color: var(--danger);
+}
+
+.errorMessage {
+  font-size: 11px;
+  color: var(--danger);
+  margin-top: 0.25rem;
+}

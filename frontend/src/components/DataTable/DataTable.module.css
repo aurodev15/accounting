@@ -1,0 +1,192 @@
+.dataTableContainer {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.tableLoading {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text-muted);
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.tableEmpty {
+  text-align: center;
+  padding: 4rem !important;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.clickableRow {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.clickableRow:hover {
+  background-color: var(--bg);
+}
+
+.dataTable th {
+  white-space: nowrap;
+}
+
+.tableRow:nth-child(even) {
+  background-color: var(--table-stripe);
+}
+
+.tableRow:hover {
+  background-color: var(--hover-bg-subtle);
+}
+
+
+
+.tableCell {
+  text-wrap: nowrap;
+  padding: 6px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+  background: var(--white);
+  border-bottom-left-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+}
+
+.paginationFloating {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  z-index: 100;
+  width: max-content;
+  min-width: 600px;
+}
+
+.paginationSettings {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.rowsPerPage {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.rowsSelect {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  background: var(--white);
+  cursor: pointer;
+  outline: none;
+}
+
+.rowsSelect:focus {
+  border-color: var(--primary);
+}
+
+.paginationInfo {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: 20px;
+}
+
+.pageBtn {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pageBtn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--bg);
+}
+
+.pageBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pageIndicator {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.pageInput {
+  width: 40px;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-align: center;
+  font-size: 0.75rem;
+  outline: none;
+}
+
+.pageInput:focus {
+  border-color: var(--primary);
+}
+
+/* remove inner spin buttons for number input */
+.pageInput::-webkit-outer-spin-button,
+.pageInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+.pageInput[type=number] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

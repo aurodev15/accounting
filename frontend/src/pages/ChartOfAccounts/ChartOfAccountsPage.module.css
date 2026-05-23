@@ -1,0 +1,114 @@
+.coaContainer {
+  padding: 0;
+}
+
+.headerActions {
+  display: flex;
+  gap: 1rem;
+}
+
+.searchWrapper {
+  width: 300px;
+}
+
+.tableContainer {
+  background-color: transparent;
+  border: none;
+  overflow: auto;
+}
+
+.coaTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.coaTable th {
+  text-align: left;
+  padding: 8px 8px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+
+.coaTable td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  text-wrap: nowrap;
+}
+
+.coaTable tbody tr:hover {
+  background-color: var(--bg-darker);
+}
+
+.rowParent {
+  background-color: var(--bg);
+}
+
+.rowAncestor {
+  /* background-color: #d0e3ff !important; /* var(--primary-light) */
+  font-weight: 600;
+}
+
+.accountCodeCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.expandButton {
+  display: flex;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+}
+
+.accountNameLink {
+  cursor: help;
+}
+
+.statusPill {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.statusActive {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+}
+
+.statusInactive {
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.naturePill {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.natureDr {
+  background-color: var(--dr-bg);
+  color: var(--dr-text);
+}
+
+.natureCr {
+  background-color: var(--cr-bg);
+  color: var(--cr-text);
+}
+
+.loadingCell,
+.emptyCell {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+}
