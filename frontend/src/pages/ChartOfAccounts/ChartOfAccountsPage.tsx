@@ -1,13 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  Plus,
-  ChevronRight,
-  ChevronDown,
-  Folder,
-  FileText,
-  Search,
-} from "lucide-react";
-import Tooltip from "../../components/Tooltip/Tooltip";
+import { Plus, Search } from "lucide-react";
 import DataTable, { Column } from "../../components/DataTable/DataTable";
 import Checkbox from "../../components/Checkbox/Checkbox";
 import styles from "./ChartOfAccountsPage.module.css";
@@ -35,9 +27,7 @@ interface ChartOfAccountsPageProps {
   ) => void;
 }
 
-const ChartOfAccountsPage: React.FC<ChartOfAccountsPageProps> = ({
-  showToast,
-}) => {
+const ChartOfAccountsPage: React.FC<ChartOfAccountsPageProps> = ({ showToast }) => {
   const notifyNotAvailable = () => {
     showToast?.(
       "Feature Unavailable",
@@ -57,7 +47,8 @@ const ChartOfAccountsPage: React.FC<ChartOfAccountsPageProps> = ({
   useEffect(() => {
     setLoading(true);
     setError(null);
-    api.get("/api/coa")
+    api
+      .get("/api/coa")
       .then((data) => {
         const tree = buildTree(Array.isArray(data) ? data : []);
         setAccounts(tree);
@@ -84,9 +75,7 @@ const ChartOfAccountsPage: React.FC<ChartOfAccountsPageProps> = ({
           return (
             n.children?.some(
               (c) =>
-                c.accountName
-                  .toLowerCase()
-                  .includes(searchTerm.toLowerCase()) ||
+                c.accountName.toLowerCase().includes(searchTerm.toLowerCase()) ||
                 c.glcode.includes(searchTerm) ||
                 hasMatchingChild(c),
             ) || false
@@ -157,7 +146,15 @@ const ChartOfAccountsPage: React.FC<ChartOfAccountsPageProps> = ({
         accessor: (acc) => {
           const indentation = showIndentation ? acc.level * 16 : 0;
           return (
-            <div style={{ paddingLeft: `${indentation}px`, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", width: "100%" }}>
+            <div
+              style={{
+                paddingLeft: `${indentation}px`,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+                width: "100%",
+              }}
+            >
               <span className={styles.accountNameLink}>{acc.accountName}</span>
             </div>
           );
@@ -198,7 +195,6 @@ const ChartOfAccountsPage: React.FC<ChartOfAccountsPageProps> = ({
     [showIndentation],
   );
 
-
   return (
     <div className="page-container">
       <div className="page-header">
@@ -225,10 +221,7 @@ const ChartOfAccountsPage: React.FC<ChartOfAccountsPageProps> = ({
             />
           </div>
           <Button variant="action" onClick={notifyNotAvailable}>
-            <Plus
-              size={16}
-              style={{ marginBottom: "-3px", marginRight: "4px" }}
-            />
+            <Plus size={16} style={{ marginBottom: "-3px", marginRight: "4px" }} />
             New Account
           </Button>
         </div>
@@ -243,9 +236,7 @@ const ChartOfAccountsPage: React.FC<ChartOfAccountsPageProps> = ({
           rowsPerPage={50}
           rowsPerPageOptions={[50, 100, 200, "All"]}
           emptyMessage={
-            error
-              ? `Error: ${error}`
-              : "No accounts found. Please check your database connection."
+            error ? `Error: ${error}` : "No accounts found. Please check your database connection."
           }
         />
       </div>

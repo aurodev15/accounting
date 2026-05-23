@@ -97,7 +97,9 @@
   background-color: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm) !important;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.05),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
   padding: 4px;
   margin: 0;
   list-style: none;
@@ -114,7 +116,9 @@
   color: var(--text-main);
   border-radius: var(--radius-xs, 4px);
   cursor: pointer;
-  transition: background-color 0.1s ease, color 0.1s ease;
+  transition:
+    background-color 0.1s ease,
+    color 0.1s ease;
   user-select: none;
 }
 

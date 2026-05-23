@@ -9,13 +9,7 @@ interface CheckboxProps {
   className?: string;
 }
 
-const Checkbox: React.FC<CheckboxProps> = ({
-  label,
-  checked,
-  onChange,
-  id,
-  className,
-}) => {
+const Checkbox: React.FC<CheckboxProps> = ({ label, checked, onChange, id, className }) => {
   const checkboxId = id || `checkbox-${label.toLowerCase().replace(/\s+/g, "-")}`;
 
   return (

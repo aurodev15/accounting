@@ -5,10 +5,7 @@ export interface ApiFetchOptions extends RequestInit {
 /**
  * A utility wrapper around `fetch` that handles HTTP errors and JSON parsing.
  */
-export async function apiFetch<T = any>(
-  url: string,
-  options: ApiFetchOptions = {}
-): Promise<T> {
+export async function apiFetch<T = any>(url: string, options: ApiFetchOptions = {}): Promise<T> {
   const res = await fetch(url, options);
 
   if (!res.ok) {
@@ -23,7 +20,7 @@ export async function apiFetch<T = any>(
 
   try {
     return JSON.parse(text) as T;
-  } catch (e) {
+  } catch {
     return text as unknown as T;
   }
 }
@@ -31,7 +28,7 @@ export async function apiFetch<T = any>(
 export const api = {
   get: <T = any>(url: string, options?: ApiFetchOptions) =>
     apiFetch<T>(url, { ...options, method: "GET" }),
-  
+
   post: <T = any>(url: string, body?: any, options?: ApiFetchOptions) =>
     apiFetch<T>(url, {
       ...options,

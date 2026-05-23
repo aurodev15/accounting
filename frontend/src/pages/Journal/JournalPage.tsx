@@ -12,7 +12,11 @@ interface JournalEntry {
 }
 
 interface JournalPageProps {
-  showToast?: (title: string, message: string, type: 'success' | 'error' | 'info' | 'warning') => void;
+  showToast?: (
+    title: string,
+    message: string,
+    type: "success" | "error" | "info" | "warning",
+  ) => void;
 }
 
 const JournalPage: React.FC<JournalPageProps> = ({ showToast }) => {
@@ -40,7 +44,11 @@ const JournalPage: React.FC<JournalPageProps> = ({ showToast }) => {
   };
 
   const notifyNotAvailable = () => {
-    showToast?.('Feature Unavailable', 'Manual Journal Entries are not yet available in the preview version.', 'info');
+    showToast?.(
+      "Feature Unavailable",
+      "Manual Journal Entries are not yet available in the preview version.",
+      "info",
+    );
   };
 
   const formatCurrency = (amount: number) => {
@@ -117,9 +125,7 @@ const JournalPage: React.FC<JournalPageProps> = ({ showToast }) => {
         loading={loading}
         rowsPerPage={50}
         rowsPerPageOptions={[50, 100, 200, "All"]}
-        keyExtractor={(item: JournalEntry) =>
-          `${item.glCode}-${entries.indexOf(item)}`
-        }
+        keyExtractor={(item: JournalEntry) => `${item.glCode}-${entries.indexOf(item)}`}
         emptyMessage={error ? `Error: ${error}` : "No journal entries found."}
       />
     </div>

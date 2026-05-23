@@ -35,23 +35,21 @@ const DataTable = <T extends object>({
   rowsPerPageOptions,
 }: DataTableProps<T>) => {
   const safeData = Array.isArray(data) ? data : [];
-  
+
   const [currentPage, setCurrentPage] = useState(1);
   const [pageInput, setPageInput] = useState("1");
-  const [currentRowsPerPage, setCurrentRowsPerPage] = useState<number | "All">(
-    () => {
-      const saved = localStorage.getItem("global_datatable_rows_per_page");
-      if (saved) {
-        if (saved === "All") return "All";
-        const num = Number(saved);
-        if (!isNaN(num)) return num;
-      }
-      return rowsPerPageOptions && rowsPerPageOptions.length > 0 
-        ? rowsPerPageOptions[0] 
-        : (rowsPerPage || "All");
+  const [currentRowsPerPage, setCurrentRowsPerPage] = useState<number | "All">(() => {
+    const saved = localStorage.getItem("global_datatable_rows_per_page");
+    if (saved) {
+      if (saved === "All") return "All";
+      const num = Number(saved);
+      if (!isNaN(num)) return num;
     }
-  );
-  
+    return rowsPerPageOptions && rowsPerPageOptions.length > 0
+      ? rowsPerPageOptions[0]
+      : rowsPerPage || "All";
+  });
+
   const bottomPaginationRef = React.useRef<HTMLDivElement>(null);
   const [isBottomVisible, setIsBottomVisible] = useState(true);
 
@@ -60,7 +58,7 @@ const DataTable = <T extends object>({
       ([entry]) => {
         setIsBottomVisible(entry.isIntersecting);
       },
-      { root: null, threshold: 0 }
+      { root: null, threshold: 0 },
     );
     if (bottomPaginationRef.current) {
       observer.observe(bottomPaginationRef.current);
@@ -70,9 +68,7 @@ const DataTable = <T extends object>({
 
   const computedRowsPerPageOptions = React.useMemo(() => {
     if (!rowsPerPageOptions) return undefined;
-    return rowsPerPageOptions.map((opt) =>
-      opt === "All" && safeData.length > 1000 ? 10000 : opt
-    );
+    return rowsPerPageOptions.map((opt) => (opt === "All" && safeData.length > 1000 ? 10000 : opt));
   }, [rowsPerPageOptions, safeData.length]);
 
   const displayRowsPerPage = React.useMemo(() => {
@@ -99,9 +95,8 @@ const DataTable = <T extends object>({
       : 1;
 
   const startIndex = actualRowsPerPage > 0 ? (currentPage - 1) * actualRowsPerPage : 0;
-  const paginatedData = actualRowsPerPage > 0
-    ? safeData.slice(startIndex, startIndex + actualRowsPerPage)
-    : safeData;
+  const paginatedData =
+    actualRowsPerPage > 0 ? safeData.slice(startIndex, startIndex + actualRowsPerPage) : safeData;
 
   const handlePageChange = (page: number) => {
     const p = Math.max(1, Math.min(page, totalPages));
@@ -122,7 +117,7 @@ const DataTable = <T extends object>({
       <div
         className={`${styles.pagination} ${isFloating ? styles.paginationFloating : ""}`}
         ref={!isFloating ? bottomPaginationRef : null}
-        style={isFloating && isBottomVisible ? { display: 'none' } : {}}
+        style={isFloating && isBottomVisible ? { display: "none" } : {}}
       >
         <div className={styles.paginationSettings}>
           {computedRowsPerPageOptions && (
@@ -139,18 +134,19 @@ const DataTable = <T extends object>({
                 className={styles.rowsSelect}
               >
                 {computedRowsPerPageOptions.map((opt) => (
-                  <option key={opt} value={opt}>{opt}</option>
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
                 ))}
               </select>
             </div>
           )}
           <div className={styles.paginationInfo}>
             Showing {safeData.length === 0 ? 0 : startIndex + 1} to{" "}
-            {Math.min(startIndex + actualRowsPerPage, safeData.length)} of{" "}
-            {safeData.length} entries
+            {Math.min(startIndex + actualRowsPerPage, safeData.length)} of {safeData.length} entries
           </div>
         </div>
-        
+
         <div className={styles.paginationControls}>
           <button
             className={styles.pageBtn}
@@ -161,8 +157,8 @@ const DataTable = <T extends object>({
           </button>
           <div className={styles.pageIndicator}>
             Page{" "}
-            <input 
-              type="number" 
+            <input
+              type="number"
               className={styles.pageInput}
               value={pageInput}
               onChange={(e) => setPageInput(e.target.value)}
@@ -172,7 +168,7 @@ const DataTable = <T extends object>({
                 handlePageChange(p);
               }}
               onKeyDown={(e) => {
-                if (e.key === 'Enter') {
+                if (e.key === "Enter") {
                   e.currentTarget.blur();
                 }
               }}
@@ -241,8 +237,7 @@ const DataTable = <T extends object>({
                           typeof col.accessor === "function"
                             ? col.accessor(item)
                             : item[col.accessor];
-                        return typeof val === "string" ||
-                          typeof val === "number"
+                        return typeof val === "string" || typeof val === "number"
                           ? val.toString()
                           : "";
                       })()}

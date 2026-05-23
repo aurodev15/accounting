@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Printer, Filter, RefreshCcw } from "lucide-react";
+import { RefreshCcw } from "lucide-react";
 import DataTable, { Column } from "../../components/DataTable/DataTable";
 import DatePicker from "../../components/DatePicker/DatePicker";
 import Checkbox from "../../components/Checkbox/Checkbox";
@@ -40,15 +40,14 @@ const GeneralLedgerPage: React.FC = () => {
 
   const filteredData = React.useMemo(() => {
     if (includeZero) return data;
-    return data.filter(
-      (item) => item.debitAmount !== 0 || item.creditAmount !== 0,
-    );
+    return data.filter((item) => item.debitAmount !== 0 || item.creditAmount !== 0);
   }, [data, includeZero]);
 
   const fetchData = (date: string) => {
     setLoading(true);
     setError(null);
-    api.get(`/api/ledger?date=${date}`)
+    api
+      .get(`/api/ledger?date=${date}`)
       .then((data) => {
         setData(Array.isArray(data) ? data : []);
         setLoading(false);
@@ -63,11 +62,10 @@ const GeneralLedgerPage: React.FC = () => {
 
   useEffect(() => {
     fetchData(selectedDate);
-  }, []);
+  }, [selectedDate]);
 
   const handleDateChange = (newDate: string) => {
     setSelectedDate(newDate);
-    fetchData(newDate); // Auto-fetch on change for better UX
   };
 
   const formatGLCode = (code: string) => {
@@ -97,7 +95,15 @@ const GeneralLedgerPage: React.FC = () => {
       accessor: (item) => {
         const indentation = showIndentation ? item.level * 16 : 0;
         return (
-          <div style={{ paddingLeft: `${indentation}px`, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", width: "100%" }}>
+          <div
+            style={{
+              paddingLeft: `${indentation}px`,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+              width: "100%",
+            }}
+          >
             {item.accountName}
           </div>
         );
@@ -168,7 +174,7 @@ const GeneralLedgerPage: React.FC = () => {
             </button>
           </div>
         </div>
-         <div className={styles.filterGroup}>
+        <div className={styles.filterGroup}>
           <div className={styles.preferenceContainer}>
             <Checkbox
               label="Show Zero Transaction"
@@ -198,9 +204,7 @@ const GeneralLedgerPage: React.FC = () => {
           keyExtractor={(item) => `${item.id}-${item.glCode}`}
           rowsPerPage={50}
           rowsPerPageOptions={[50, 100, 200, "All"]}
-          emptyMessage={
-            error ? `Error: ${error}` : "No ledger entries found for this date."
-          }
+          emptyMessage={error ? `Error: ${error}` : "No ledger entries found for this date."}
         />
       </div>
     </div>

@@ -99,17 +99,14 @@ export default function Toast({
           </button>
         </div>
 
-        <div
-          className={`${styles.content} ${isExpanded ? styles.expanded : styles.collapsed}`}
-        >
-          <p ref={messageRef} className={styles.message}>{message}</p>
+        <div className={`${styles.content} ${isExpanded ? styles.expanded : styles.collapsed}`}>
+          <p ref={messageRef} className={styles.message}>
+            {message}
+          </p>
         </div>
 
         {canExpand && (
-          <button
-            className={styles.expandTrigger}
-            onClick={() => setIsExpanded(!isExpanded)}
-          >
+          <button className={styles.expandTrigger} onClick={() => setIsExpanded(!isExpanded)}>
             {isExpanded ? (
               <>
                 <span>Show less</span>

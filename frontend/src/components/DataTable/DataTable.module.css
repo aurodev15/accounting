@@ -31,7 +31,9 @@
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .tableEmpty {
@@ -61,8 +63,6 @@
 .tableRow:hover {
   background-color: var(--hover-bg-subtle);
 }
-
-
 
 .tableCell {
   text-wrap: nowrap;
@@ -186,7 +186,7 @@
   appearance: none;
   margin: 0;
 }
-.pageInput[type=number] {
+.pageInput[type="number"] {
   -moz-appearance: textfield;
   appearance: textfield;
 }

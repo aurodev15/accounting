@@ -55,9 +55,7 @@ export default function DatePicker({
 
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<"day" | "month" | "year">("day");
-  const [visibleMonth, setVisibleMonth] = useState<Date>(
-    parsedValue ?? new Date()
-  );
+  const [visibleMonth, setVisibleMonth] = useState<Date>(parsedValue ?? new Date());
 
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const popoverRef = useRef<HTMLDivElement | null>(null);
@@ -123,10 +121,7 @@ export default function DatePicker({
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (
-        wrapperRef.current &&
-        !wrapperRef.current.contains(event.target as Node)
-      ) {
+      if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) {
         // Close when clicking on the backdrop, but keep current value
         setOpen(false);
       }
@@ -143,44 +138,29 @@ export default function DatePicker({
 
   const startOfMonth = useMemo(
     () => new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), 1),
-    [visibleMonth]
+    [visibleMonth],
   );
   const startDay = startOfMonth.getDay(); // 0 (Sun) - 6 (Sat)
   const daysInMonth = useMemo(
-    () =>
-      new Date(
-        visibleMonth.getFullYear(),
-        visibleMonth.getMonth() + 1,
-        0
-      ).getDate(),
-    [visibleMonth]
+    () => new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 0).getDate(),
+    [visibleMonth],
   );
 
   const days: Date[] = useMemo(() => {
     const result: Date[] = [];
     // Leading days from previous month
     for (let i = 0; i < startDay; i += 1) {
-      const date = new Date(
-        visibleMonth.getFullYear(),
-        visibleMonth.getMonth(),
-        i - startDay + 1
-      );
+      const date = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), i - startDay + 1);
       result.push(date);
     }
     // Current month
     for (let day = 1; day <= daysInMonth; day += 1) {
-      result.push(
-        new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), day)
-      );
+      result.push(new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), day));
     }
     // Trailing days to fill last week (up to 42 cells)
     while (result.length % 7 !== 0) {
       const last = result[result.length - 1];
-      const date = new Date(
-        last.getFullYear(),
-        last.getMonth(),
-        last.getDate() + 1
-      );
+      const date = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
       result.push(date);
     }
     return result;
@@ -200,7 +180,7 @@ export default function DatePicker({
         ? new Date(prev.getFullYear(), prev.getMonth() - 1, 1)
         : view === "month"
           ? new Date(prev.getFullYear() - 1, prev.getMonth(), 1)
-          : new Date(prev.getFullYear() - 12, prev.getMonth(), 1)
+          : new Date(prev.getFullYear() - 12, prev.getMonth(), 1),
     );
   };
 
@@ -210,7 +190,7 @@ export default function DatePicker({
         ? new Date(prev.getFullYear(), prev.getMonth() + 1, 1)
         : view === "month"
           ? new Date(prev.getFullYear() + 1, prev.getMonth(), 1)
-          : new Date(prev.getFullYear() + 12, prev.getMonth(), 1)
+          : new Date(prev.getFullYear() + 12, prev.getMonth(), 1),
     );
   };
 
@@ -276,11 +256,7 @@ export default function DatePicker({
           }}
         >
           <div className={styles.monthHeader}>
-            <button
-              type="button"
-              className={styles.navButton}
-              onClick={handlePrev}
-            >
+            <button type="button" className={styles.navButton} onClick={handlePrev}>
               ‹
             </button>
             <div className={styles.labelGroup}>
@@ -294,20 +270,12 @@ export default function DatePicker({
                 </button>
               )}
               {view !== "year" && (
-                <button
-                  type="button"
-                  className={styles.yearButton}
-                  onClick={() => setView("year")}
-                >
+                <button type="button" className={styles.yearButton} onClick={() => setView("year")}>
                   {yearNumber}
                 </button>
               )}
             </div>
-            <button
-              type="button"
-              className={styles.navButton}
-              onClick={handleNext}
-            >
+            <button type="button" className={styles.navButton} onClick={handleNext}>
               ›
             </button>
           </div>
@@ -324,12 +292,10 @@ export default function DatePicker({
 
               <div className={styles.grid}>
                 {days.map((date) => {
-                  const isCurrentMonth =
-                    date.getMonth() === visibleMonth.getMonth();
+                  const isCurrentMonth = date.getMonth() === visibleMonth.getMonth();
                   const isToday = date.toDateString() === today.toDateString();
                   const isSelected =
-                    parsedValue &&
-                    date.toDateString() === parsedValue.toDateString();
+                    parsedValue && date.toDateString() === parsedValue.toDateString();
 
                   // Range calculation
                   let isInRange = false;
@@ -413,9 +379,7 @@ export default function DatePicker({
                     type="button"
                     className={classes}
                     onClick={() => {
-                      setVisibleMonth(
-                        (prev) => new Date(prev.getFullYear(), index, 1)
-                      );
+                      setVisibleMonth((prev) => new Date(prev.getFullYear(), index, 1));
                       setView("day");
                     }}
                   >
@@ -429,8 +393,7 @@ export default function DatePicker({
           {view === "year" && (
             <div className={styles.yearGrid}>
               {years.map((year) => {
-                const isSelected =
-                  parsedValue && parsedValue.getFullYear() === year;
+                const isSelected = parsedValue && parsedValue.getFullYear() === year;
                 const isCurrentYear = today.getFullYear() === year;
 
                 const classes = [
@@ -447,9 +410,7 @@ export default function DatePicker({
                     type="button"
                     className={classes}
                     onClick={() => {
-                      setVisibleMonth(
-                        (prev) => new Date(year, prev.getMonth(), 1)
-                      );
+                      setVisibleMonth((prev) => new Date(year, prev.getMonth(), 1));
                       setView("month");
                     }}
                   >

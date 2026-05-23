@@ -12,9 +12,7 @@ const SettingsLayout: React.FC = () => {
           to="/settings"
           end
           className={({ isActive }) =>
-            isActive
-              ? `${styles.navItem} ${styles.activeNavItem}`
-              : styles.navItem
+            isActive ? `${styles.navItem} ${styles.activeNavItem}` : styles.navItem
           }
         >
           Database
@@ -23,9 +21,7 @@ const SettingsLayout: React.FC = () => {
         <NavLink
           to="/settings/classification"
           className={({ isActive }) =>
-            isActive
-              ? `${styles.navItem} ${styles.activeNavItem}`
-              : styles.navItem
+            isActive ? `${styles.navItem} ${styles.activeNavItem}` : styles.navItem
           }
         >
           Classifications

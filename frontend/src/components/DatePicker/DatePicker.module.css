@@ -88,7 +88,8 @@
   gap: 6px;
 }
 
-.monthButton, .yearButton {
+.monthButton,
+.yearButton {
   border: none;
   background: transparent;
   font-size: 13px;
@@ -100,7 +101,8 @@
   transition: all 0.2s ease;
 }
 
-.monthButton:hover, .yearButton:hover {
+.monthButton:hover,
+.yearButton:hover {
   color: var(--primary);
   background-color: var(--primary-light);
 }
@@ -182,14 +184,16 @@
 }
 
 /* Month/Year Grids */
-.monthGrid, .yearGrid {
+.monthGrid,
+.yearGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem;
   margin-top: 0.25rem;
 }
 
-.monthCell, .yearCell {
+.monthCell,
+.yearCell {
   border: 1px solid transparent;
   background: transparent;
   cursor: pointer;
@@ -201,13 +205,15 @@
   transition: all 0.2s ease;
 }
 
-.monthCell:hover, .yearCell:hover {
+.monthCell:hover,
+.yearCell:hover {
   background-color: var(--primary-light);
   color: var(--primary);
   border-color: var(--border);
 }
 
-.monthCellSelected, .yearCellSelected {
+.monthCellSelected,
+.yearCellSelected {
   background-color: var(--primary);
   color: #ffffff;
 }

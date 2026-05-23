@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
-import { Plus, Edit2, Trash2, Save, X, User } from "lucide-react";
+import { Plus, Edit2, Trash2, Save, User } from "lucide-react";
 import DataTable, { Column } from "../../components/DataTable/DataTable";
 import styles from "./ClassificationPage.module.css";
-import settingsStyles from "../Settings/SettingsPage.module.css";
 import { api } from "../../utils/apiFetch";
 import Input from "../../components/Input/Input";
 import Modal from "../../components/Modal/Modal";
@@ -27,16 +25,7 @@ interface ClassificationPageProps {
   ) => void;
 }
 
-const ClassificationPage: React.FC<ClassificationPageProps> = ({
-  showToast,
-}) => {
-  const notifyNotAvailable = () => {
-    showToast?.(
-      "Feature Unavailable",
-      "Add, Update, and Delete operations are not yet available for Account Classification.",
-      "info",
-    );
-  };
+const ClassificationPage: React.FC<ClassificationPageProps> = ({ showToast }) => {
   const [classifications, setClassifications] = useState<Classification[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -68,9 +57,8 @@ const ClassificationPage: React.FC<ClassificationPageProps> = ({
         formData.nature !== editingItem.nature
       );
     } else {
-      const initialId = classifications.length > 0
-        ? Math.max(...classifications.map((c) => c.id)) + 1
-        : 1;
+      const initialId =
+        classifications.length > 0 ? Math.max(...classifications.map((c) => c.id)) + 1 : 1;
       return (
         formData.id !== initialId ||
         formData.code !== "" ||
@@ -85,9 +73,7 @@ const ClassificationPage: React.FC<ClassificationPageProps> = ({
     setError(null);
     try {
       const data = await api.get("/api/classifications");
-      setClassifications(
-        Array.isArray(data) ? data.sort((a, b) => a.id - b.id) : [],
-      );
+      setClassifications(Array.isArray(data) ? data.sort((a, b) => a.id - b.id) : []);
     } catch (err: any) {
       console.error("Failed to fetch classifications:", err);
       setError(err.message || "Failed to load classifications");
@@ -109,10 +95,7 @@ const ClassificationPage: React.FC<ClassificationPageProps> = ({
     } else {
       setEditingItem(null);
       setFormData({
-        id:
-          classifications.length > 0
-            ? Math.max(...classifications.map((c) => c.id)) + 1
-            : 1,
+        id: classifications.length > 0 ? Math.max(...classifications.map((c) => c.id)) + 1 : 1,
         code: "",
         description: "",
         nature: "Dr",
@@ -148,9 +131,7 @@ const ClassificationPage: React.FC<ClassificationPageProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const url = editingItem
-      ? `/api/classifications/${editingItem.id}`
-      : "/api/classifications";
+    const url = editingItem ? `/api/classifications/${editingItem.id}` : "/api/classifications";
 
     const errors: typeof formErrors = {};
 
@@ -159,8 +140,7 @@ const ClassificationPage: React.FC<ClassificationPageProps> = ({
       errors.id = "Classification ID is required.";
     } else {
       const isIdDuplicate = classifications.some(
-        (c) =>
-          c.id === formData.id && (!editingItem || c.id !== editingItem.id),
+        (c) => c.id === formData.id && (!editingItem || c.id !== editingItem.id),
       );
       if (isIdDuplicate) {
         errors.id = "Classification ID already exists.";
@@ -208,28 +188,14 @@ const ClassificationPage: React.FC<ClassificationPageProps> = ({
     } catch (err: any) {
       console.error("Failed to save classification:", err);
       const errMsg = err.message || "";
-      if (
-        errMsg.includes("Classification ID") ||
-        errMsg.includes("ClassAcctID")
-      ) {
+      if (errMsg.includes("Classification ID") || errMsg.includes("ClassAcctID")) {
         setFormErrors({ id: "Classification ID already exists." });
-        showToast?.(
-          "Validation Error",
-          "Classification ID already exists.",
-          "error",
-        );
-      } else if (
-        errMsg.includes("GL Code") ||
-        errMsg.includes("ClassAcctCode")
-      ) {
+        showToast?.("Validation Error", "Classification ID already exists.", "error");
+      } else if (errMsg.includes("GL Code") || errMsg.includes("ClassAcctCode")) {
         setFormErrors({ code: "GL Code already exists." });
         showToast?.("Validation Error", "GL Code already exists.", "error");
       } else {
-        showToast?.(
-          "Error Saving",
-          errMsg || "Failed to save classification.",
-          "error",
-        );
+        showToast?.("Error Saving", errMsg || "Failed to save classification.", "error");
       }
     }
   };
@@ -247,11 +213,7 @@ const ClassificationPage: React.FC<ClassificationPageProps> = ({
       setDeleteItem(null);
     } catch (err: any) {
       console.error("Failed to delete classification:", err);
-      showToast?.(
-        "Error Deleting",
-        err.message || "Failed to delete classification.",
-        "error",
-      );
+      showToast?.("Error Deleting", err.message || "Failed to delete classification.", "error");
     }
   };
 
@@ -302,16 +264,10 @@ const ClassificationPage: React.FC<ClassificationPageProps> = ({
       align: "right",
       accessor: (item) => (
         <div className={styles.actions}>
-          <Button
-            variant="icon"
-            onClick={() => handleOpenModal(item)}
-          >
+          <Button variant="icon" onClick={() => handleOpenModal(item)}>
             <Edit2 size={14} />
           </Button>
-          <Button
-            variant="icon-danger"
-            onClick={() => handleDeleteClick(item)}
-          >
+          <Button variant="icon-danger" onClick={() => handleDeleteClick(item)}>
             <Trash2 size={14} />
           </Button>
         </div>
@@ -347,10 +303,7 @@ const ClassificationPage: React.FC<ClassificationPageProps> = ({
           hasUnsavedChanges={isDirty}
           footer={
             <>
-              <Button
-                variant="outline"
-                onClick={handleCloseAttempt}
-              >
+              <Button variant="outline" onClick={handleCloseAttempt}>
                 Cancel
               </Button>
               <Button type="submit" variant="action">
@@ -430,25 +383,19 @@ const ClassificationPage: React.FC<ClassificationPageProps> = ({
             <div className={styles.deleteModalBody}>
               <p className={styles.deleteModalText}>
                 Are you sure you want to delete the classification{" "}
-                <strong>{deleteItem.description}</strong> (Code:{" "}
-                <strong>{deleteItem.code}</strong>)?
+                <strong>{deleteItem.description}</strong> (Code: <strong>{deleteItem.code}</strong>
+                )?
               </p>
               <p className={styles.deleteModalSubtext}>
-                This action cannot be undone. Please ensure no chart of accounts
-                reference this classification.
+                This action cannot be undone. Please ensure no chart of accounts reference this
+                classification.
               </p>
             </div>
             <div className={styles.modalFooter}>
-              <Button
-                variant="outline"
-                onClick={() => setDeleteItem(null)}
-              >
+              <Button variant="outline" onClick={() => setDeleteItem(null)}>
                 Cancel
               </Button>
-              <Button
-                variant="danger"
-                onClick={handleDeleteConfirm}
-              >
+              <Button variant="danger" onClick={handleDeleteConfirm}>
                 <Trash2 size={16} /> Confirm Delete
               </Button>
             </div>
@@ -464,21 +411,13 @@ const ClassificationPage: React.FC<ClassificationPageProps> = ({
         size="sm"
       >
         <div className={styles.discardModalBody}>
-          <p>
-            You have unsaved changes. Are you sure you want to discard them?
-          </p>
+          <p>You have unsaved changes. Are you sure you want to discard them?</p>
         </div>
         <div className={styles.modalFooter}>
-          <Button
-            variant="outline"
-            onClick={() => setShowDiscardConfirm(false)}
-          >
+          <Button variant="outline" onClick={() => setShowDiscardConfirm(false)}>
             Cancel
           </Button>
-          <Button
-            variant="danger"
-            onClick={handleConfirmDiscard}
-          >
+          <Button variant="danger" onClick={handleConfirmDiscard}>
             Discard
           </Button>
         </div>

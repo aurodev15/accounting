@@ -153,9 +153,7 @@ const Dropdown: React.FC<DropdownProps> = ({
                 </li>
               );
             })}
-            {options.length === 0 && (
-              <li className={styles.noOptions}>No options available</li>
-            )}
+            {options.length === 0 && <li className={styles.noOptions}>No options available</li>}
           </ul>
         )}
       </div>

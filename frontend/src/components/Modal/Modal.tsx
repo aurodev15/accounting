@@ -39,7 +39,7 @@ const Modal: React.FC<ModalProps> = ({
       }, 200); // Match duration of exit transition
       return () => clearTimeout(timer);
     }
-  }, [isOpen]);
+  }, [isOpen, shouldRender]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -58,11 +58,7 @@ const Modal: React.FC<ModalProps> = ({
   };
 
   const handleMouseUp = (e: React.MouseEvent) => {
-    if (
-      mouseDownTarget.current === e.currentTarget &&
-      e.target === e.currentTarget &&
-      !isClosing
-    ) {
+    if (mouseDownTarget.current === e.currentTarget && e.target === e.currentTarget && !isClosing) {
       onClose();
     }
     mouseDownTarget.current = null;
@@ -72,22 +68,13 @@ const Modal: React.FC<ModalProps> = ({
   const contentClass = `${styles.modalContent} ${styles[size]} card ${contentClassName} ${isClosing ? styles.isClosingContent : ""}`;
 
   return (
-    <div
-      className={overlayClass}
-      onMouseDown={handleMouseDown}
-      onMouseUp={handleMouseUp}
-    >
+    <div className={overlayClass} onMouseDown={handleMouseDown} onMouseUp={handleMouseUp}>
       <div className={contentClass}>
         <div className={styles.modalHeader}>
           <div className={styles.modalHeaderTitleSection}>
             {typeof title === "string" ? <h3>{title}</h3> : title}
           </div>
-          <button
-            type="button"
-            className={styles.btnIcon}
-            onClick={onClose}
-            disabled={isClosing}
-          >
+          <button type="button" className={styles.btnIcon} onClick={onClose} disabled={isClosing}>
             <X size={18} />
           </button>
         </div>
